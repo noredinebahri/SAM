@@ -1,0 +1,51 @@
+module.exports = {
+  ROLES: {
+    ADMIN: 'admin',
+    USER: 'user',
+    MANAGER: 'manager',
+  },
+  CAMPAIGN_STATUS: {
+    DRAFT: 'draft',
+    ACTIVE: 'active',
+    PAUSED: 'paused',
+    REMOVED: 'removed',
+    PENDING: 'pending',
+  },
+  CAMPAIGN_TYPES: {
+    SEARCH: 'search',
+    DISPLAY: 'display',
+    SHOPPING: 'shopping',
+    VIDEO: 'video',
+    PERFORMANCE_MAX: 'performance_max',
+    DEMAND_GEN: 'demand_gen',
+  },
+  BIDDING_STRATEGIES: {
+    MANUAL_CPC: 'manual_cpc',
+    MAXIMIZE_CLICKS: 'maximize_clicks',
+    MAXIMIZE_CONVERSIONS: 'maximize_conversions',
+    TARGET_CPA: 'target_cpa',
+    TARGET_ROAS: 'target_roas',
+    TARGET_IMPRESSION_SHARE: 'target_impression_share',
+  },
+  AD_TYPES: {
+    RESPONSIVE_SEARCH: 'responsive_search',
+    RESPONSIVE_DISPLAY: 'responsive_display',
+    EXPANDED_TEXT: 'expanded_text',
+    CALL: 'call',
+    DISCOVERY: 'discovery',
+  },
+  MATCH_TYPES: {
+    EXACT: 'exact',
+    PHRASE: 'phrase',
+    BROAD: 'broad',
+  },
+  HEADLINE_MAX_LENGTH: 30,
+  DESCRIPTION_MAX_LENGTH: 90,
+  MAX_HEADLINES: 15,
+  MAX_DESCRIPTIONS: 4,
+  PAGINATION: {
+    DEFAULT_PAGE: 1,
+    DEFAULT_LIMIT: 10,
+    MAX_LIMIT: 100,
+  },
+};

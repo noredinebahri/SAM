@@ -1,0 +1,87 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center mb-4">
+      <a href="/campaigns/{{campaign.id}}" class="btn btn-outline-secondary rounded-circle me-3">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <div>
+        <h1 class="h3 fw-bold mb-0">Edit Campaign</h1>
+        <p class="text-muted mb-0">{{campaign.name}}</p>
+      </div>
+    </div>
+
+    <form action="/campaigns/{{campaign.id}}?_method=PUT" method="POST">
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label for="name" class="form-label fw-medium">Campaign Name</label>
+            <input type="text" class="form-control rounded-3" id="name" name="name" value="{{campaign.name}}" required>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="campaignType" class="form-label fw-medium">Type</label>
+              <select class="form-select rounded-3" id="campaignType" name="campaignType">
+                <option value="search" {{#ifEquals campaign.campaignType "search"}}selected{{/ifEquals}}>Search</option>
+                <option value="display" {{#ifEquals campaign.campaignType "display"}}selected{{/ifEquals}}>Display</option>
+                <option value="shopping" {{#ifEquals campaign.campaignType "shopping"}}selected{{/ifEquals}}>Shopping</option>
+                <option value="video" {{#ifEquals campaign.campaignType "video"}}selected{{/ifEquals}}>Video</option>
+                <option value="performance_max" {{#ifEquals campaign.campaignType "performance_max"}}selected{{/ifEquals}}>Performance Max</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="status" class="form-label fw-medium">Status</label>
+              <select class="form-select rounded-3" id="status" name="status">
+                <option value="draft" {{#ifEquals campaign.status "draft"}}selected{{/ifEquals}}>Draft</option>
+                <option value="active" {{#ifEquals campaign.status "active"}}selected{{/ifEquals}}>Active</option>
+                <option value="paused" {{#ifEquals campaign.status "paused"}}selected{{/ifEquals}}>Paused</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <label for="budget" class="form-label fw-medium">Budget</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" class="form-control" id="budget" name="budget" value="{{campaign.budget}}" step="0.01">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label for="budgetType" class="form-label fw-medium">Budget Type</label>
+              <select class="form-select rounded-3" id="budgetType" name="budgetType">
+                <option value="daily" {{#ifEquals campaign.budgetType "daily"}}selected{{/ifEquals}}>Daily</option>
+                <option value="total" {{#ifEquals campaign.budgetType "total"}}selected{{/ifEquals}}>Total</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="biddingStrategy" class="form-label fw-medium">Bidding</label>
+              <select class="form-select rounded-3" id="biddingStrategy" name="biddingStrategy">
+                <option value="maximize_clicks" {{#ifEquals campaign.biddingStrategy "maximize_clicks"}}selected{{/ifEquals}}>Maximize Clicks</option>
+                <option value="maximize_conversions" {{#ifEquals campaign.biddingStrategy "maximize_conversions"}}selected{{/ifEquals}}>Maximize Conversions</option>
+                <option value="target_cpa" {{#ifEquals campaign.biddingStrategy "target_cpa"}}selected{{/ifEquals}}>Target CPA</option>
+                <option value="target_roas" {{#ifEquals campaign.biddingStrategy "target_roas"}}selected{{/ifEquals}}>Target ROAS</option>
+                <option value="manual_cpc" {{#ifEquals campaign.biddingStrategy "manual_cpc"}}selected{{/ifEquals}}>Manual CPC</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-md-6">
+              <label for="startDate" class="form-label fw-medium">Start Date</label>
+              <input type="date" class="form-control rounded-3" id="startDate" name="startDate" value="{{campaign.startDate}}">
+            </div>
+            <div class="col-md-6">
+              <label for="endDate" class="form-label fw-medium">End Date</label>
+              <input type="date" class="form-control rounded-3" id="endDate" name="endDate" value="{{campaign.endDate}}">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <a href="/campaigns/{{campaign.id}}" class="btn btn-outline-secondary rounded-3 px-4">Cancel</a>
+        <button type="submit" class="btn btn-primary rounded-3 px-4">
+          <i class="bi bi-check-lg me-1"></i>Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,143 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center mb-4">
+      <a href="/campaigns" class="btn btn-outline-secondary rounded-circle me-3">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <div>
+        <h1 class="h3 fw-bold mb-0">Create Campaign</h1>
+        <p class="text-muted mb-0">Set up a new advertising campaign</p>
+      </div>
+    </div>
+
+    <form action="/campaigns" method="POST" id="createCampaignForm">
+      <!-- Basic Info -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-transparent border-0 pt-3 px-4">
+          <h5 class="fw-semibold mb-0"><i class="bi bi-info-circle me-2 text-primary"></i>Basic Information</h5>
+        </div>
+        <div class="card-body px-4 pb-4">
+          <div class="mb-3">
+            <label for="name" class="form-label fw-medium">Campaign Name *</label>
+            <input type="text" class="form-control rounded-3" id="name" name="name"
+              placeholder="e.g., Summer Sale 2024 - Search" required maxlength="255">
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="campaignType" class="form-label fw-medium">Campaign Type *</label>
+              <select class="form-select rounded-3" id="campaignType" name="campaignType" required>
+                <option value="search">Search</option>
+                <option value="display">Display</option>
+                <option value="shopping">Shopping</option>
+                <option value="video">Video</option>
+                <option value="performance_max">Performance Max</option>
+                <option value="demand_gen">Demand Gen</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="status" class="form-label fw-medium">Initial Status</label>
+              <select class="form-select rounded-3" id="status" name="status">
+                <option value="draft">Draft</option>
+                <option value="paused">Paused</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget & Bidding -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-transparent border-0 pt-3 px-4">
+          <h5 class="fw-semibold mb-0"><i class="bi bi-cash-coin me-2 text-success"></i>Budget & Bidding</h5>
+        </div>
+        <div class="card-body px-4 pb-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="budget" class="form-label fw-medium">Budget *</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" class="form-control" id="budget" name="budget" step="0.01" min="1" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label for="budgetType" class="form-label fw-medium">Budget Type</label>
+              <select class="form-select rounded-3" id="budgetType" name="budgetType">
+                <option value="daily">Daily</option>
+                <option value="total">Total</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="biddingStrategy" class="form-label fw-medium">Bidding Strategy</label>
+              <select class="form-select rounded-3" id="biddingStrategy" name="biddingStrategy">
+                <option value="maximize_clicks">Maximize Clicks</option>
+                <option value="maximize_conversions">Maximize Conversions</option>
+                <option value="target_cpa">Target CPA</option>
+                <option value="target_roas">Target ROAS</option>
+                <option value="manual_cpc">Manual CPC</option>
+                <option value="target_impression_share">Target Impression Share</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-2" id="targetFields" style="display: none;">
+            <div class="col-md-6">
+              <label for="targetCpa" class="form-label fw-medium">Target CPA</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" class="form-control" id="targetCpa" name="targetCpa" step="0.01">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="targetRoas" class="form-label fw-medium">Target ROAS (%)</label>
+              <input type="number" class="form-control" id="targetRoas" name="targetRoas" step="0.01">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-transparent border-0 pt-3 px-4">
+          <h5 class="fw-semibold mb-0"><i class="bi bi-calendar-event me-2 text-info"></i>Schedule</h5>
+        </div>
+        <div class="card-body px-4 pb-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="startDate" class="form-label fw-medium">Start Date</label>
+              <input type="date" class="form-control rounded-3" id="startDate" name="startDate">
+            </div>
+            <div class="col-md-6">
+              <label for="endDate" class="form-label fw-medium">End Date</label>
+              <input type="date" class="form-control rounded-3" id="endDate" name="endDate">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Network Settings -->
+      <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-transparent border-0 pt-3 px-4">
+          <h5 class="fw-semibold mb-0"><i class="bi bi-globe me-2 text-warning"></i>Network Settings</h5>
+        </div>
+        <div class="card-body px-4 pb-4">
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="searchNetwork" name="searchNetwork" checked>
+            <label class="form-check-label" for="searchNetwork">Google Search Network</label>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="displayNetwork" name="displayNetwork">
+            <label class="form-check-label" for="displayNetwork">Google Display Network</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <a href="/campaigns" class="btn btn-outline-secondary rounded-3 px-4">Cancel</a>
+        <button type="submit" class="btn btn-primary rounded-3 px-4">
+          <i class="bi bi-check-lg me-1"></i>Create Campaign
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

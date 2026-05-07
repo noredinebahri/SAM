@@ -1,0 +1,206 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Dashboard</h1>
+    <p class="text-muted mb-0">Welcome back, {{user.firstName}}! Here's your ads overview.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/generator" class="btn btn-primary rounded-3">
+      <i class="bi bi-stars me-1"></i>Generate Ads
+    </a>
+    <a href="/campaigns/create" class="btn btn-outline-primary rounded-3">
+      <i class="bi bi-plus-lg me-1"></i>New Campaign
+    </a>
+  </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted small mb-1">Total Campaigns</p>
+            <h3 class="fw-bold mb-0">{{totals.campaigns}}</h3>
+          </div>
+          <div class="icon-circle bg-primary-subtle">
+            <i class="bi bi-megaphone-fill text-primary"></i>
+          </div>
+        </div>
+        <div class="mt-2">
+          <span class="badge bg-success-subtle text-success">{{stats.active}} active</span>
+          <span class="badge bg-warning-subtle text-warning ms-1">{{stats.draft}} draft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted small mb-1">Total Ads</p>
+            <h3 class="fw-bold mb-0">{{totals.ads}}</h3>
+          </div>
+          <div class="icon-circle bg-success-subtle">
+            <i class="bi bi-file-earmark-text-fill text-success"></i>
+          </div>
+        </div>
+        <div class="mt-2">
+          <span class="badge bg-info-subtle text-info">{{totals.aiGeneratedAds}} AI generated</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted small mb-1">Total Clicks</p>
+            <h3 class="fw-bold mb-0">{{stats.totalClicks}}</h3>
+          </div>
+          <div class="icon-circle bg-info-subtle">
+            <i class="bi bi-cursor-fill text-info"></i>
+          </div>
+        </div>
+        <div class="mt-2">
+          <span class="text-muted small">{{stats.totalImpressions}} impressions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <p class="text-muted small mb-1">Keywords</p>
+            <h3 class="fw-bold mb-0">{{totals.keywords}}</h3>
+          </div>
+          <div class="icon-circle bg-warning-subtle">
+            <i class="bi bi-key-fill text-warning"></i>
+          </div>
+        </div>
+        <div class="mt-2">
+          <span class="text-muted small">{{totals.adGroups}} ad groups</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts & Recent -->
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-3 px-4">
+        <h5 class="fw-semibold mb-0">Performance Overview</h5>
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-secondary active">7 days</button>
+          <button type="button" class="btn btn-outline-secondary">30 days</button>
+          <button type="button" class="btn btn-outline-secondary">90 days</button>
+        </div>
+      </div>
+      <div class="card-body px-4">
+        <canvas id="performanceChart" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-header bg-transparent border-0 pt-3 px-4">
+        <h5 class="fw-semibold mb-0">Quick Actions</h5>
+      </div>
+      <div class="card-body px-4">
+        <div class="d-grid gap-2">
+          <a href="/generator" class="btn btn-light rounded-3 text-start p-3 border">
+            <i class="bi bi-stars text-warning me-2"></i>
+            <span class="fw-medium">AI Ad Generator</span>
+            <p class="text-muted small mb-0 mt-1">Create high-performing ads with AI</p>
+          </a>
+          <a href="/campaigns/create" class="btn btn-light rounded-3 text-start p-3 border">
+            <i class="bi bi-plus-circle text-primary me-2"></i>
+            <span class="fw-medium">New Campaign</span>
+            <p class="text-muted small mb-0 mt-1">Set up a new advertising campaign</p>
+          </a>
+          <a href="/google-ads/connect" class="btn btn-light rounded-3 text-start p-3 border">
+            <i class="bi bi-plug text-success me-2"></i>
+            <span class="fw-medium">Connect Google Ads</span>
+            <p class="text-muted small mb-0 mt-1">Link your Google Ads account</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Campaigns -->
+<div class="row mt-3">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-3 px-4">
+        <h5 class="fw-semibold mb-0">Recent Campaigns</h5>
+        <a href="/campaigns" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+      </div>
+      <div class="card-body px-4">
+        {{#if recentCampaigns.length}}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Campaign</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Budget</th>
+                <th>Clicks</th>
+                <th>Impressions</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each recentCampaigns}}
+              <tr>
+                <td class="fw-medium">{{this.name}}</td>
+                <td><span class="badge bg-secondary-subtle text-secondary">{{this.campaignType}}</span></td>
+                <td>
+                  {{#ifEquals this.status "active"}}
+                    <span class="badge bg-success-subtle text-success"><i class="bi bi-circle-fill me-1 small"></i>Active</span>
+                  {{/ifEquals}}
+                  {{#ifEquals this.status "paused"}}
+                    <span class="badge bg-warning-subtle text-warning"><i class="bi bi-pause-fill me-1"></i>Paused</span>
+                  {{/ifEquals}}
+                  {{#ifEquals this.status "draft"}}
+                    <span class="badge bg-secondary-subtle text-secondary"><i class="bi bi-pencil me-1"></i>Draft</span>
+                  {{/ifEquals}}
+                </td>
+                <td>${{this.budget}}/day</td>
+                <td>{{this.clicks}}</td>
+                <td>{{this.impressions}}</td>
+                <td>
+                  <a href="/campaigns/{{this.id}}" class="btn btn-sm btn-outline-primary rounded-pill">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                </td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+        {{else}}
+        <div class="text-center py-5">
+          <i class="bi bi-megaphone text-muted display-4"></i>
+          <p class="text-muted mt-3">No campaigns yet. Create your first campaign to get started!</p>
+          <a href="/campaigns/create" class="btn btn-primary rounded-pill">
+            <i class="bi bi-plus-lg me-1"></i>Create Campaign
+          </a>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>

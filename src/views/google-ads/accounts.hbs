@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Google Ads Accounts</h1>
+    <p class="text-muted mb-0">Select an account to manage</p>
+  </div>
+</div>
+
+<div class="row g-3">
+  {{#if accounts.length}}
+    {{#each accounts}}
+    <div class="col-md-6 col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4 text-center">
+          <div class="icon-circle bg-primary-subtle mx-auto mb-3">
+            <i class="bi bi-building text-primary fs-4"></i>
+          </div>
+          <h6 class="fw-semibold">Account</h6>
+          <p class="text-muted mb-3"><code>{{this}}</code></p>
+          <form action="/google-ads/connect/{{this}}" method="POST">
+            <button type="submit" class="btn btn-primary rounded-pill px-4">
+              <i class="bi bi-plug me-1"></i>Connect
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  {{else}}
+  <div class="col-12">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-5 text-center">
+        <i class="bi bi-inbox text-muted display-4"></i>
+        <p class="text-muted mt-3">No Google Ads accounts found. Make sure your Google account has access to Google Ads.</p>
+        <a href="/google-ads/connect" class="btn btn-primary rounded-3">
+          <i class="bi bi-arrow-left me-1"></i>Back to Connect
+        </a>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+</div>

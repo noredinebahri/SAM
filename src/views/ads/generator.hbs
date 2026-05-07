@@ -1,0 +1,182 @@
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="text-center mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-10 rounded-circle mb-3" style="width: 80px; height: 80px;">
+        <i class="bi bi-stars text-warning display-5"></i>
+      </div>
+      <h1 class="h2 fw-bold">AI Ad Generator</h1>
+      <p class="text-muted lead">Create high-performing Google Ads with the latest techniques</p>
+    </div>
+
+    <form action="/generator/generate" method="POST" id="generatorForm">
+      <div class="row g-4">
+        <!-- Left: Input -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-transparent border-0 pt-3 px-4">
+              <h5 class="fw-semibold mb-0"><i class="bi bi-building me-2 text-primary"></i>Business Info</h5>
+            </div>
+            <div class="card-body px-4 pb-4">
+              <div class="mb-3">
+                <label for="businessName" class="form-label fw-medium">Business Name *</label>
+                <input type="text" class="form-control rounded-3" id="businessName" name="businessName"
+                  placeholder="e.g., Acme Corp" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="industry" class="form-label fw-medium">Industry</label>
+                <select class="form-select rounded-3" id="industry" name="industry">
+                  <option value="">Select industry...</option>
+                  <option value="ecommerce">E-commerce / Retail</option>
+                  <option value="saas">SaaS / Software</option>
+                  <option value="healthcare">Healthcare</option>
+                  <option value="finance">Finance / Insurance</option>
+                  <option value="education">Education</option>
+                  <option value="realestate">Real Estate</option>
+                  <option value="restaurant">Food & Restaurant</option>
+                  <option value="travel">Travel & Hospitality</option>
+                  <option value="automotive">Automotive</option>
+                  <option value="legal">Legal Services</option>
+                  <option value="home_services">Home Services</option>
+                  <option value="beauty">Beauty & Wellness</option>
+                  <option value="tech">Technology</option>
+                  <option value="marketing">Marketing & Agency</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="keywords" class="form-label fw-medium">Target Keywords * <small class="text-muted">(one per line)</small></label>
+                <textarea class="form-control rounded-3" id="keywords" name="keywords" rows="4"
+                  placeholder="web design&#10;website development&#10;custom websites" required></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="uniqueSellingPoints" class="form-label fw-medium">Unique Selling Points <small class="text-muted">(one per line)</small></label>
+                <textarea class="form-control rounded-3" id="uniqueSellingPoints" name="uniqueSellingPoints" rows="3"
+                  placeholder="Free consultation&#10;10+ years experience&#10;Satisfaction guaranteed"></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="finalUrl" class="form-label fw-medium">Landing Page URL</label>
+                <input type="url" class="form-control rounded-3" id="finalUrl" name="finalUrl"
+                  placeholder="https://www.example.com">
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="targetAudience" class="form-label fw-medium">Target Audience</label>
+                  <input type="text" class="form-control rounded-3" id="targetAudience" name="targetAudience"
+                    placeholder="e.g., Small businesses">
+                </div>
+                <div class="col-md-6">
+                  <label for="tone" class="form-label fw-medium">Tone</label>
+                  <select class="form-select rounded-3" id="tone" name="tone">
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="urgent">Urgent</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="casual">Casual</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <label for="promotions" class="form-label fw-medium">Active Promotions</label>
+                <input type="text" class="form-control rounded-3" id="promotions" name="promotions"
+                  placeholder="e.g., 20% off first order">
+              </div>
+
+              <div class="mt-3">
+                <label for="numberOfVariations" class="form-label fw-medium">Number of Variations</label>
+                <select class="form-select rounded-3" id="numberOfVariations" name="numberOfVariations">
+                  <option value="1">1 variation</option>
+                  <option value="3" selected>3 variations</option>
+                  <option value="5">5 variations</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Best Practices -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 mb-4 border-start border-warning border-3">
+            <div class="card-body p-4">
+              <h5 class="fw-semibold mb-3"><i class="bi bi-lightbulb me-2 text-warning"></i>Pro Tips</h5>
+              <ul class="list-unstyled mb-0">
+                <li class="d-flex align-items-start mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                  <span>Use <strong>15 headlines</strong> and <strong>4 descriptions</strong> for maximum ad rotation</span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                  <span>Include your primary keyword in at least <strong>3 headlines</strong></span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                  <span>Add clear <strong>call-to-action</strong> phrases</span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                  <span>Use numbers and statistics to boost <strong>CTR</strong></span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                  <span>Pin your best headline to <strong>position 1</strong></span>
+                </li>
+                <li class="d-flex align-items-start">
+                  <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                  <span>Include <strong>sitelinks</strong> and <strong>callouts</strong> for more ad real estate</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+              <h5 class="fw-semibold mb-3"><i class="bi bi-bar-chart me-2 text-info"></i>Ad Specifications</h5>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="bg-light rounded-3 p-3 text-center">
+                    <h4 class="fw-bold text-primary mb-0">30</h4>
+                    <small class="text-muted">Max headline chars</small>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bg-light rounded-3 p-3 text-center">
+                    <h4 class="fw-bold text-primary mb-0">90</h4>
+                    <small class="text-muted">Max description chars</small>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bg-light rounded-3 p-3 text-center">
+                    <h4 class="fw-bold text-success mb-0">15</h4>
+                    <small class="text-muted">Max headlines</small>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bg-light rounded-3 p-3 text-center">
+                    <h4 class="fw-bold text-success mb-0">4</h4>
+                    <small class="text-muted">Max descriptions</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 bg-primary bg-gradient text-white rounded-4">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-magic display-5 mb-3 d-block"></i>
+              <h5 class="fw-bold">Ready to Generate?</h5>
+              <p class="mb-3 opacity-75">Our AI will create optimized ad copy using the latest Google Ads best practices</p>
+              <button type="submit" class="btn btn-light btn-lg rounded-pill px-5 fw-semibold">
+                <i class="bi bi-stars me-2"></i>Generate Ads
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
